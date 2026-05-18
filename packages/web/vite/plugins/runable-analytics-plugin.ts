@@ -11,7 +11,11 @@ export default function runableAnalyticsPlugin(): Plugin {
 			const head = doc.head;
 
 			const websiteUrl = process.env.WEBSITE_URL ?? "";
-			const hostname = websiteUrl ? new URL(websiteUrl).hostname : "";
+			const normalizedWebsiteUrl =
+				websiteUrl && !/^https?:\/\//i.test(websiteUrl)
+					? `https://${websiteUrl}`
+					: websiteUrl;
+			const hostname = normalizedWebsiteUrl ? new URL(normalizedWebsiteUrl).hostname : "";
 
 			// Runable script
 			const script = doc.createElement("script");
